@@ -30,6 +30,9 @@ export default class Inventario{
                 return "Producto eliminado con exito"
             }
         }
+
+        throw new Error("El producto no existe")
+        
     }
 
     valorTotal(){

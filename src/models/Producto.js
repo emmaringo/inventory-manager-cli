@@ -6,24 +6,55 @@ export default class Producto{
         this.stock = stock
     }
 
-    agregarStock(cantidad){
-        if (cantidad <= 0) {
-            throw new Error("Cantidad a agregar invalida")
-        }
-            
-        this.stock += cantidad
+    modificarNombre(nombreActualizado){
 
+        if (!Number.isNaN(Number(nombreActualizado))){
+            throw new Error("El nombre no puede ser solo numeros")
+        }
+
+        if (typeof(nombreActualizado) !== "string"){
+            throw new Error("Debe ser una cadena de texto y puede contener números")
+        }
+
+        if (nombreActualizado.trim() === ""){
+            throw new Error("No puede ser una cadena de texto vacia")
+        }
+        
+        this.nombre = nombreActualizado
+    }
+
+    modificarPrecio(precioActualizado){
+        if (!(Number.isFinite(precioActualizado))){
+            throw new Error("El precio debe ser un número finito")
+        }
+
+        if (precioActualizado < 0){
+            throw new Error("No puede ser menor que 0")
+        }
+
+        this.precio = precioActualizado
+    }
+
+    agregarStock(cantidad){
+        if (!Number.isInteger(cantidad) || cantidad <= 0){
+            throw new Error("La cantidad debe ser un número entero positivo")
+        }
+
+        this.stock += cantidad
+        return "Stock aumentado con éxito"
     }
 
     retirarStock(cantidad){
-        if ((this.stock - cantidad) < 0 ){
-            throw new Error("No hay suficiente cantidad para retirar")
-        }else if (cantidad <= 0){
-            throw new Error("Debe ser un número positivo")
+        if (!Number.isInteger(cantidad) || cantidad <= 0){
+            throw new Error("La cantidad debe ser un número entero positivo")
         }
 
+        if (cantidad > this.stock){
+            throw new Error("No hay suficiente cantidad para retirar")
+        }
+        
         this.stock -= cantidad
-
+        return "Stock disminuido con éxito"
     }
 
     valorInventario(){
