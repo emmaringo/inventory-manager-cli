@@ -14,6 +14,7 @@ const inventario = new Inventario()
 
 async function inicializarInventario(){
     const productos = await cargarProductos()
+
     for (const prod of productos){
         const producto = new Producto(prod.id, prod.nombre, prod.precio, prod.stock)
         inventario.agregarProducto(producto)
@@ -93,21 +94,11 @@ async function mostrarMenu(){
 //Funcion para registrar un nuevo producto al inventario, le pide al usuario los diferentes atributos mediante rl.question y asincronia
 async function registrarProducto() {
     
-    const id = Number(await rl.question("Id del producto: "))
+    const id = await solicitarNumero("Id del producto: ")
     const nombre = await rl.question("Nombre del producto: ")
-    const precio = Number(await rl.question("Precio del producto: "))
-    const stock = Number(await rl.question("Stock del producto: "))
+    const precio = await solicitarNumero("Precio del producto: ")
+    const stock = await solicitarNumero("Stock del producto: ")
     
-    const propiedades = {id, precio, stock}
-    for (const propiedad in propiedades){
-        if (Number.isNaN(propiedades[propiedad])){
-            throw new Error(`${propiedad} debe ser un número`)
-        }
-    };
-
-    if (!Number.isNaN(Number(nombre))){
-        throw new Error("El nombre no puede ser solo numeros")
-    }
 
     const producto = new Producto(id, nombre, precio, stock)
     console.log(inventario.agregarProducto(producto))
@@ -132,7 +123,7 @@ function listarProductos(){
 //Funcion para solicitar un producto, uso esta funcion en las otras funciones como filtrado por ID
 async function solicitarProducto() {
 
-    const idProd = Number(await rl.question("Id del producto a buscar: "))
+    const idProd = await solicitarNumero("ID del producto a solicitar: ")
 
     if (Number.isNaN(idProd)){
         throw new Error("El ID debe ser un número")
@@ -146,6 +137,16 @@ async function solicitarProducto() {
 
     return producto
 
+}
+
+async function solicitarNumero(pregunta){
+    const respuesta = (await rl.question(pregunta)).trim()
+
+    if (respuesta === ""){
+        throw new Error("Debe introducir un número")
+    }
+
+    return Number(respuesta)
 }
 
 
@@ -183,7 +184,7 @@ async function modificarProducto(){
         }
 
         case 2: {
-            const nuevoPrecio = Number(await rl.question("Nuevo Precio: "))
+            const nuevoPrecio = await solicitarNumero("Nuevo precio del producto: ")
 
             producto.modificarPrecio(nuevoPrecio)
             console.log(`Precio actualizado con exito`)
@@ -231,7 +232,7 @@ async function agregarStock(){
 
     console.table([producto])
 
-    const cantidadAgregar = Number(await rl.question("Stock a agregar: "))
+    const cantidadAgregar = await solicitarNumero("Stock a agregar: ")
     
     console.log(producto.agregarStock(cantidadAgregar))
     console.table([producto])
@@ -245,7 +246,7 @@ async function retirarStock(){
 
     console.table([producto])
 
-    const cantidadRetirar = Number(await rl.question("Stock a retirar: "))
+    const cantidadRetirar = await solicitarNumero("Stock a retirar: ")
 
     console.log(producto.retirarStock(cantidadRetirar))
     console.table([producto])
@@ -277,5 +278,11 @@ function consultarValorTotal(){
 }
 
 
-await inicializarInventario()
-await mostrarMenu()
+try{
+    await inicializarInventario()
+    await mostrarMenu()
+} catch (error){
+    console.error("Error:", error.message)
+    rl.close()
+    process.exitCode = 1
+}

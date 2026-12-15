@@ -1,8 +1,16 @@
 export default class Producto{
     constructor(id, nombre, precio, stock){
+        if (!Number.isInteger(id) || id <= 0){
+            throw new Error("El ID debe ser un número entero positivo")
+        }
+
+        if (!Number.isInteger(stock) || stock < 0){
+            throw new Error("El stock debe ser un número entero no negativo")
+        }
+
         this.id = id
-        this.nombre = nombre
-        this.precio = precio
+        this.modificarNombre(nombre)
+        this.modificarPrecio(precio)
         this.stock = stock
     }
 
@@ -29,7 +37,7 @@ export default class Producto{
         }
 
         if (precioActualizado < 0){
-            throw new Error("No puede ser menor que 0")
+            throw new Error("El precio no puede ser menor que 0")
         }
 
         this.precio = precioActualizado
