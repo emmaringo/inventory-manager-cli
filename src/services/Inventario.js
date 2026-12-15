@@ -4,6 +4,7 @@ export default class Inventario{
         this.productos = []
     }
 
+    //metodo que permite agregar productos al inventario
     agregarProducto(producto){
 
         if (this.buscarProducto(producto.id)){
@@ -14,6 +15,8 @@ export default class Inventario{
         return "Producto creado exitosamente"
     }
 
+
+    //metodo que permite buscar productos filtrando por el ID
     buscarProducto(id){
         for (const producto of this.productos){
             if (producto.id === id){
@@ -23,6 +26,8 @@ export default class Inventario{
         }
     }
 
+
+    //metodo que permite eliminar productos filtrado por el ID
     eliminarProducto(id){
         for (const producto of this.productos){
             if (producto.id === id){
@@ -35,6 +40,8 @@ export default class Inventario{
         
     }
 
+
+    //metodo que devuelve el valor total de todos los productos del inventario
     valorTotal(){
         let totalValor = 0
         for (const producto of this.productos){
@@ -44,6 +51,8 @@ export default class Inventario{
         return totalValor
     }
 
+
+    //devuelve una array con todos los productos
     listarProductos(){
         return [...this.productos]
     }

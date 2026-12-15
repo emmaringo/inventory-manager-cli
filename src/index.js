@@ -11,7 +11,7 @@ const rl = createInterface({
 const inventario = new Inventario()
 
 
-
+//inicia el inventario en base al array obtenido de cargarProductos
 async function inicializarInventario(){
     const productos = await cargarProductos()
 

@@ -12,9 +12,11 @@ export default class Producto{
         this.modificarNombre(nombre)
         this.modificarPrecio(precio)
         this.stock = stock
-    }
+    }   
 
-    modificarNombre(nombreActualizado){
+
+    //metodo que permite modificar el nombre del producto
+    modificarNombre(nombreActualizado){ 
 
         if (!Number.isNaN(Number(nombreActualizado))){
             throw new Error("El nombre no puede ser solo numeros")
@@ -31,6 +33,7 @@ export default class Producto{
         this.nombre = nombreActualizado
     }
 
+    //metodo que permite modificar el precio del producto
     modificarPrecio(precioActualizado){
         if (!(Number.isFinite(precioActualizado))){
             throw new Error("El precio debe ser un número finito")
@@ -43,6 +46,7 @@ export default class Producto{
         this.precio = precioActualizado
     }
 
+    //metodo que permite agregar stock al producto
     agregarStock(cantidad){
         if (!Number.isInteger(cantidad) || cantidad <= 0){
             throw new Error("La cantidad debe ser un número entero positivo")
@@ -52,6 +56,7 @@ export default class Producto{
         return "Stock aumentado con éxito"
     }
 
+    //metodo que permite retirar stock del producto
     retirarStock(cantidad){
         if (!Number.isInteger(cantidad) || cantidad <= 0){
             throw new Error("La cantidad debe ser un número entero positivo")
@@ -65,6 +70,8 @@ export default class Producto{
         return "Stock disminuido con éxito"
     }
 
+
+    //metodo que devuelve el valor total del producto
     valorInventario(){
        return this.precio * this.stock
     }
