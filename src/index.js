@@ -1,7 +1,7 @@
-import { error } from "node:console";
 import Producto from "./models/Producto.js";
 import Inventario from "./services/Inventario.js";
 import { createInterface } from "node:readline/promises";
+import { guardarProductos, cargarProductos } from "./utils/almacenamiento.js";
 
 const rl = createInterface({
     input: process.stdin,
@@ -10,12 +10,16 @@ const rl = createInterface({
 
 const inventario = new Inventario()
 
-const teclado = new Producto(1, "Teclado", 75000, 23)
 
-const mouse = new Producto(2, "Mouse", 10000, 12)
 
-inventario.agregarProducto(teclado)
-inventario.agregarProducto(mouse)
+async function inicializarInventario(){
+    const productos = await cargarProductos()
+    for (const prod of productos){
+        const producto = new Producto(prod.id, prod.nombre, prod.precio, prod.stock)
+        inventario.agregarProducto(producto)
+    }
+}
+
 
 //Funcion principal que muestra el menu de opciones
 async function mostrarMenu(){
@@ -107,7 +111,7 @@ async function registrarProducto() {
 
     const producto = new Producto(id, nombre, precio, stock)
     console.log(inventario.agregarProducto(producto))
-  
+    await guardarProductos(inventario.listarProductos())
 
 }
 
@@ -195,6 +199,7 @@ async function modificarProducto(){
     }
 
     console.table([producto])
+    await guardarProductos(inventario.listarProductos())
 
 }
 
@@ -212,8 +217,11 @@ async function eliminarProducto(){
 
     if (confirmar === "s"){
         console.log(inventario.eliminarProducto(producto.id))
+        await guardarProductos(inventario.listarProductos())
+        return
     } else {
         console.log("Cancelado. ")
+        return
     }
 }
 
@@ -227,6 +235,7 @@ async function agregarStock(){
     
     console.log(producto.agregarStock(cantidadAgregar))
     console.table([producto])
+    await guardarProductos(inventario.listarProductos())
 }
 
 
@@ -240,6 +249,7 @@ async function retirarStock(){
 
     console.log(producto.retirarStock(cantidadRetirar))
     console.table([producto])
+    await guardarProductos(inventario.listarProductos())
 }
 
 //Funcion que muestra mediante una tabla todos sus productos y suma su valor para mostrar el valor total del inventario
@@ -267,5 +277,5 @@ function consultarValorTotal(){
 }
 
 
-
-mostrarMenu()
+await inicializarInventario()
+await mostrarMenu()
