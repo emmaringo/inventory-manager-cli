@@ -66,7 +66,7 @@ inventory-manager-cli/
 - Manejo de excepciones.
 - Validación de datos.
 
-## Capturas de pantalla
+## Programa en funcionamiento
 
 ### Menú principal
 
