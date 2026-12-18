@@ -82,4 +82,4 @@ inventory-manager-cli/
 
 ## Autor
 
-Desarrollado por [Emmanuel Blandón](https://github.com/emmaringo).
+Desarrollado por [EmmaRingo](https://github.com/emmaringo).
